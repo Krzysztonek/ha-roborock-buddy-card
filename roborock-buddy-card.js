@@ -9,7 +9,7 @@
 // Two looks, both free: clean (default, follows your theme) or cartoon (friendly face) - style: clean | cartoon, or Settings > Look
 // type: custom:roborock-buddy-card   (every option is optional - see the README)
 // Languages: English, Spanish, German and French. It follows Home Assistant's language, or set  language: es | de | fr | en
-const ROBOROCK_BUDDY_VERSION = "1.1.4";
+const ROBOROCK_BUDDY_VERSION = "1.1.5";
 
 // Roborock's own replacement intervals, in hours
 const LIFE = { main_brush: ["Main brush", 300, "mdi:brush"], side_brush: ["Side brush", 200, "mdi:fan"], filter: ["Filter", 150, "mdi:air-filter"],
@@ -472,7 +472,7 @@ const I18N = {
     "for mopping": "para fregar", "Area": "Área", "Battery": "Batería", "Care": "Mantenimiento", "Schedule": "Programación",
     "Vacuum": "Aspirar", "Vac + mop": "Aspirar + fregar", "Mop": "Fregar", "Hoover": "Aspirar", "Hoover + mop": "Aspirar + fregar",
     "Quiet": "Silencioso", "Balanced": "Equilibrado", "Turbo": "Turbo", "Max": "Máx.", "Max+": "Máx.+", "Off": "Apagado",
-    "Low": "Bajo", "Medium": "Medio", "High": "Alto", "Mild": "Suave", "Moderate": "Moderado", "Intense": "Intenso",
+    "Low": "Bajo", "Medium": "Medio", "High": "Alto", "Mild": "Ligero", "Moderate": "Moderado", "Intense": "Intenso", "Slight": "Muy bajo", "Extreme": "Extremo",
     "Standard": "Estándar", "Deep": "Profundo", "Deep+": "Profundo+", "Fast": "Rápido", "Gentle": "Suave", "Strong": "Fuerte",
     // zones, walls, no-go zones
     "Tap for a 1 m box, or drag one over the bit to clean": "Toca para un recuadro de 1 m, o arrastra sobre la zona a limpiar",
@@ -530,7 +530,7 @@ const I18N = {
     "for mopping": "beim Wischen", "Area": "Fläche", "Battery": "Akku", "Care": "Pflege", "Schedule": "Zeitplan",
     "Vacuum": "Saugen", "Vac + mop": "Saugen + Wischen", "Mop": "Wischen", "Hoover": "Saugen", "Hoover + mop": "Saugen + Wischen",
     "Quiet": "Leise", "Balanced": "Normal", "Turbo": "Turbo", "Max": "Max", "Max+": "Max+", "Off": "Aus",
-    "Low": "Niedrig", "Medium": "Mittel", "High": "Hoch", "Mild": "Mild", "Moderate": "Mittel", "Intense": "Intensiv",
+    "Low": "Niedrig", "Medium": "Mittel", "High": "Hoch", "Mild": "Mild", "Moderate": "Erhöht", "Intense": "Intensiv", "Slight": "Sehr niedrig", "Extreme": "Extrem",
     "Standard": "Standard", "Deep": "Gründlich", "Deep+": "Gründlich+", "Fast": "Schnell", "Gentle": "Sanft", "Strong": "Stark",
     "Tap for a 1 m box, or drag one over the bit to clean": "Tippen für ein 1-m-Rechteck oder über den Bereich ziehen",
     "Drag another, or press Clean": "Weiteres zeichnen oder Reinigen drücken", "Too small. Drag a bigger box": "Zu klein. Größeres Rechteck ziehen",
