@@ -9,7 +9,7 @@
 // Two looks, both free: clean (default, follows your theme) or cartoon (friendly face) - style: clean | cartoon, or Settings > Look
 // type: custom:roborock-buddy-card   (every option is optional - see the README)
 // Languages: English, Spanish, German and French. It follows Home Assistant's language, or set  language: es | de | fr | en
-const ROBOROCK_BUDDY_VERSION = "1.1.3";
+const ROBOROCK_BUDDY_VERSION = "1.1.4";
 
 // Roborock's own replacement intervals, in hours
 const LIFE = { main_brush: ["Main brush", 300, "mdi:brush"], side_brush: ["Side brush", 200, "mdi:fan"], filter: ["Filter", 150, "mdi:air-filter"],
@@ -585,7 +585,7 @@ const I18N = {
     "for mopping": "pour le lavage", "Area": "Surface", "Battery": "Batterie", "Care": "Entretien", "Schedule": "Programmation",
     "Vacuum": "Aspirer", "Vac + mop": "Aspirer + laver", "Mop": "Laver", "Hoover": "Aspirer", "Hoover + mop": "Aspirer + laver",
     "Quiet": "Calme", "Balanced": "Équilibré", "Turbo": "Turbo", "Max": "Max", "Max+": "Max+", "Off": "Désactivé",
-    "Low": "Faible", "Medium": "Moyen", "High": "Élevé", "Mild": "Doux", "Moderate": "Modéré", "Intense": "Intense",
+    "Low": "Faible", "Medium": "Moyen", "High": "Élevé", "Mild": "Léger", "Moderate": "Modéré", "Intense": "Intense",
     "Standard": "Standard", "Deep": "Approfondi", "Deep+": "Approfondi+", "Fast": "Rapide", "Gentle": "Doux", "Strong": "Fort",
     "Slight": "Très faible", "Extreme": "Extrême", "Last run": "Dernier nettoyage",
     // zones, walls, no-go zones

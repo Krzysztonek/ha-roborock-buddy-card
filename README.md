@@ -37,7 +37,7 @@ A dashboard card for Roborock robot vacuums in Home Assistant. It shows a pictur
 - Cleaning pattern (new in 0.3.0): Standard, Deep, Deep+ or Fast, the same setting as the route in the Roborock app. It's always on the card and greys out while the robot only hoovers, because the pattern is for mopping.
 - Dock and care status: dock errors, mop drying, clean water, water box and mop pads, and rings for the main brush, side brush, filter, sensors and dock strainer.
 - A schedule on the card, with programmes like "07:00 weekdays: hoover the living room" or "12:00 every day: hoover the kitchen, then mop it". Each programme is a list of steps run one after another.
-- English, Spanish, German or French (French new in the next release): the card follows your Home Assistant language. Room names and your robot's name stay as they are.
+- English, Spanish, German or French (French new in 1.1.4, thanks to @Akilarounet): the card follows your Home Assistant language. Room names and your robot's name stay as they are.
 - It works on phones, tablets and wall panels.
 
 ![The map pop-up with a no-go zone and an invisible wall](images/map.png)
@@ -85,7 +85,7 @@ Roborock Buddy Card is in the default Marketplace (HACS) list, so you can search
 
 Or click the button above, which opens the card in Marketplace for you.
 
-Marketplace installs version 1.1.3.
+Marketplace installs version 1.1.4.
 
 The first time you use Marketplace, tick **I understand the risks and agree** and click **Continue**.
 
@@ -94,7 +94,7 @@ On a version older than 2026.11, Marketplace is still called HACS: search there 
 ### By hand
 
 1. Download `roborock-buddy-card.js` from the [latest release](https://github.com/spikey1965/ha-roborock-buddy-card/releases) and copy it to `config/www/roborock-buddy-card/`.
-2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/roborock-buddy-card/roborock-buddy-card.js?v=1.1.3`, type **JavaScript module**.
+2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/roborock-buddy-card/roborock-buddy-card.js?v=1.1.4`, type **JavaScript module**.
 3. Refresh your browser.
 
 ## Add the card
