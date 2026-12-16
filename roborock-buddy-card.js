@@ -31,6 +31,8 @@ const ICON = {
   low: "mdi:water-minus-outline", medium: "mdi:water-outline", high: "mdi:water-plus-outline",
   standard: "mdi:map-marker-path", deep: "mdi:layers-outline", deep_plus: "mdi:layers-plus", fast: "mdi:run-fast",
 };
+// water levels: some robots list more than low / medium / high, so the in-between ones borrow the closest drop (below medium: -, above: +)
+const WATER_ICON = { slight: ICON.low, low: ICON.low, mild: ICON.low, gentle: ICON.low, medium: ICON.medium, moderate: ICON.high, high: ICON.high, intense: ICON.high, extreme: ICON.high };
 const NICE = { vac_and_mop: "Vac + mop", max_plus: "Max+", deep_plus: "Deep+" };
 const ROOM_ICONS = [[/kitchen/i, "mdi:countertop-outline"], [/living|lounge|front room/i, "mdi:sofa-outline"], [/dining/i, "mdi:table-chair"],
   [/bed/i, "mdi:bed-outline"], [/\bwc\b|toilet|loo|cloak/i, "mdi:toilet"], [/bath|shower/i, "mdi:shower"], [/corridor|hall|landing|stairs/i, "mdi:door-open"],
@@ -1404,10 +1406,10 @@ class RobotVacCard extends HTMLElement {
 
   // a segmented control for one of the robot's selects (or the fan list), with app-only options left out
   _seg(boxId, opts, cur, onPick) {
-    const box = this.shadowRoot.getElementById(boxId), show = opts.filter(o => !HIDE.has(o)), key = show.join("|") + "/" + cur;
+    const box = this.shadowRoot.getElementById(boxId), show = opts.filter(o => !HIDE.has(o)), key = show.join("|") + "/" + cur, ico = o => (boxId === "mopi" && WATER_ICON[o]) || ICON[o];
     if (box.dataset.k === key) return;
     box.dataset.k = key;
-    box.innerHTML = show.map(o => `<button data-o="${esc(o)}" class="${o === cur ? "on" : ""}" title="${esc(nice(o))}">${ICON[o] ? `<ha-icon icon="${ICON[o]}"></ha-icon>` : ""}<span>${esc(nice(o))}</span></button>`).join("");
+    box.innerHTML = show.map(o => `<button data-o="${esc(o)}" class="${o === cur ? "on" : ""}" title="${esc(nice(o))}">${ico(o) ? `<ha-icon icon="${ico(o)}"></ha-icon>` : ""}<span>${esc(nice(o))}</span></button>`).join("");
     box.querySelectorAll("button").forEach(b => b.onclick = () => onPick(b.dataset.o));
   }
   // Roborock's map picture has a wide empty border; crop to the drawn part so the rooms come out bigger
