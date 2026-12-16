@@ -37,7 +37,7 @@ A dashboard card for Roborock robot vacuums in Home Assistant. It shows a pictur
 - Cleaning pattern (new in 0.3.0): Standard, Deep, Deep+ or Fast, the same setting as the route in the Roborock app. It's always on the card and greys out while the robot only hoovers, because the pattern is for mopping.
 - Dock and care status: dock errors, mop drying, clean water, water box and mop pads, and rings for the main brush, side brush, filter, sensors and dock strainer.
 - A schedule on the card, with programmes like "07:00 weekdays: hoover the living room" or "12:00 every day: hoover the kitchen, then mop it". Each programme is a list of steps run one after another.
-- English, Spanish or German (new in 0.5.0): the card follows your Home Assistant language. Room names and your robot's name stay as they are.
+- English, Spanish, German or French (French new in the next release): the card follows your Home Assistant language. Room names and your robot's name stay as they are.
 - It works on phones, tablets and wall panels.
 
 ![The map pop-up with a no-go zone and an invisible wall](images/map.png)
@@ -147,7 +147,7 @@ Every option is optional.
 | `dock_hours` | Shown in the reminder on mop steps if your dock only has power at certain times. | `00:30-07:30` |
 | `bin_helper`, `bin_every` | For robots without a self-empty dock: an `input_number` helper that remembers when you last emptied the bin, and how many runs between emptying (default 2). An **Emptied** button appears on the card. | `input_number.bin_emptied`, `3` |
 | `where` | Shown in the "no map yet" message. | `upstairs` |
-| `language` | The card's language: `en`, `es` or `de`. Normally it follows your Home Assistant language. | `es` |
+| `language` | The card's language: `en`, `es`, `de` or `fr`. Normally it follows your Home Assistant language. | `es` |
 
 ## Good to know
 
@@ -159,7 +159,7 @@ Every option is optional.
 
 ## Languages
 
-The card speaks English, Spanish (*español*) and German (*Deutsch*), and follows the language set in your Home Assistant profile. To pick one for a single card, add `language: es` (or `de`, `en`). Anything without a translation stays in English.
+The card speaks English, Spanish (*español*), German (*Deutsch*) and French (*français*), and follows the language set in your Home Assistant profile. To pick one for a single card, add `language: es` (or `de`, `fr`, `en`). Anything without a translation stays in English.
 
 If you'd like it in your language, or a word came out wrong, open an issue with the corrections or send a pull request: the words are in the `I18N` list near the top of `roborock-buddy-card.js`. Thanks to @pater79 for asking for Spanish.
 
