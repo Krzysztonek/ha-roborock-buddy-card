@@ -260,7 +260,7 @@ const CARTOON_CSS = `
 const DOCK_KEY = "robot_vac_dock";
 // status values that only happen on a dock that washes the mops (V1 robots and Q7)
 const WASH_STATUS = /wash|air_drying|mop_drying|mop_cleaning|mop_airdrying/;
-const LOOK_KEY = "robot_vac_look", LOOK_WORDS = { es: ["Aspecto", "Dibujo", "Sencillo"], de: ["Aussehen", "Comic", "Schlicht"], fr: ["Apparence", "Dessin animé", "Épuré"] };
+const LOOK_KEY = "robot_vac_look", LOOK_WORDS = { es: ["Aspecto", "Dibujo", "Sencillo"], de: ["Aussehen", "Comic", "Schlicht"], fr: ["Apparence", "Dessin animé", "Épuré"], pl: ["Wygląd", "Komiks", "Prosty"] };
 const CSS = `
 :host { --fg:#ffffff; --muted:#c9d8ea; --ok:#5fd38a; --warn:#ffc15e; --bad:#ff7a7a; --acc:#6fc3ff; --acc2:#9b8cff; display:block; }
 [hidden] { display:none !important; }
