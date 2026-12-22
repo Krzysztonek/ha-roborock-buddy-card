@@ -9,7 +9,7 @@
 // Two looks, both free: clean (default, follows your theme) or cartoon (friendly face) - style: clean | cartoon, or Settings > Look
 // type: custom:roborock-buddy-card   (every option is optional - see the README)
 // Languages: English, Spanish, German, French and Polish. It follows Home Assistant's language, or set  language: es | de | fr | pl | en
-const ROBOROCK_BUDDY_VERSION = "1.1.5";
+const ROBOROCK_BUDDY_VERSION = "1.1.6";
 
 // Roborock's own replacement intervals, in hours
 const LIFE = { main_brush: ["Main brush", 300, "mdi:brush"], side_brush: ["Side brush", 200, "mdi:fan"], filter: ["Filter", 150, "mdi:air-filter"],

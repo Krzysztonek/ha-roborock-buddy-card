@@ -37,7 +37,7 @@ A dashboard card for Roborock robot vacuums in Home Assistant. It shows a pictur
 - Cleaning pattern (new in 0.3.0): Standard, Deep, Deep+ or Fast, the same setting as the route in the Roborock app. It's always on the card and greys out while the robot only hoovers, because the pattern is for mopping.
 - Dock and care status: dock errors, mop drying, clean water, water box and mop pads, and rings for the main brush, side brush, filter, sensors and dock strainer.
 - A schedule on the card, with programmes like "07:00 weekdays: hoover the living room" or "12:00 every day: hoover the kitchen, then mop it". Each programme is a list of steps run one after another.
-- English, Spanish, German or French (French new in 1.1.4, thanks to @Akilarounet): the card follows your Home Assistant language. Room names and your robot's name stay as they are.
+- English, Spanish, German, French or Polish (French thanks to @Akilarounet; Polish new in 1.1.6, thanks to @Krzysztonek): the card follows your Home Assistant language. Room names and your robot's name stay as they are.
 - It works on phones, tablets and wall panels.
 
 ![The map pop-up with a no-go zone and an invisible wall](images/map.png)
@@ -85,7 +85,7 @@ Roborock Buddy Card is in the default Marketplace (HACS) list, so you can search
 
 Or click the button above, which opens the card in Marketplace for you.
 
-Marketplace installs version 1.1.5.
+Marketplace installs version 1.1.6.
 
 The first time you use Marketplace, tick **I understand the risks and agree** and click **Continue**.
 
@@ -94,7 +94,7 @@ On a version older than 2026.11, Marketplace is still called HACS: search there 
 ### By hand
 
 1. Download `roborock-buddy-card.js` from the [latest release](https://github.com/spikey1965/ha-roborock-buddy-card/releases) and copy it to `config/www/roborock-buddy-card/`.
-2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/roborock-buddy-card/roborock-buddy-card.js?v=1.1.5`, type **JavaScript module**.
+2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/roborock-buddy-card/roborock-buddy-card.js?v=1.1.6`, type **JavaScript module**.
 3. Refresh your browser.
 
 ## Add the card
@@ -147,7 +147,7 @@ Every option is optional.
 | `dock_hours` | Shown in the reminder on mop steps if your dock only has power at certain times. | `00:30-07:30` |
 | `bin_helper`, `bin_every` | For robots without a self-empty dock: an `input_number` helper that remembers when you last emptied the bin, and how many runs between emptying (default 2). An **Emptied** button appears on the card. | `input_number.bin_emptied`, `3` |
 | `where` | Shown in the "no map yet" message. | `upstairs` |
-| `language` | The card's language: `en`, `es`, `de` or `fr`. Normally it follows your Home Assistant language. | `es` |
+| `language` | The card's language: `en`, `es`, `de`, `fr` or `pl`. Normally it follows your Home Assistant language. | `es` |
 
 ## Good to know
 
@@ -159,13 +159,15 @@ Every option is optional.
 
 ## Languages
 
-The card speaks English, Spanish (*español*), German (*Deutsch*) and French (*français*), and follows the language set in your Home Assistant profile. To pick one for a single card, add `language: es` (or `de`, `fr`, `en`). Anything without a translation stays in English.
+The card speaks English, Spanish (*español*), German (*Deutsch*), French (*français*) and Polish (*polski*), and follows the language set in your Home Assistant profile. To pick one for a single card, add `language: es` (or `de`, `fr`, `pl`, `en`). Anything without a translation stays in English.
 
 If you'd like it in your language, or a word came out wrong, open an issue with the corrections or send a pull request: the words are in the `I18N` list near the top of `roborock-buddy-card.js`. Thanks to @pater79 for asking for Spanish.
 
 ## Support and requests
 
 I build and look after this card in my spare time, so I can't promise every idea, but I read every issue. Pull requests are very welcome.
+
+Using this card? [Leave a review](https://mymediabuild.uk/leave-a-review/) or give the project a star. Both help other people find it.
 
 If the card saves you time, you can [buy me a coffee](https://buymeacoffee.com/bobgreggr). Thank you!
 
