@@ -8,7 +8,7 @@
 //
 // Two looks, both free: clean (default, follows your theme) or cartoon (friendly face) - style: clean | cartoon, or Settings > Look
 // type: custom:roborock-buddy-card   (every option is optional - see the README)
-// Languages: English, Spanish, German and French. It follows Home Assistant's language, or set  language: es | de | fr | en
+// Languages: English, Spanish, German, French and Polish. It follows Home Assistant's language, or set  language: es | de | fr | pl | en
 const ROBOROCK_BUDDY_VERSION = "1.1.5";
 
 // Roborock's own replacement intervals, in hours
@@ -729,7 +729,7 @@ const I18N_ERR = {
     "low battery": "niski poziom baterii", "charging error": "błąd ładowania", "battery error": "błąd baterii", "wall sensor dirty": "czujnik ściany zabrudzony",
     "fan error": "błąd wentylatora", "filter blocked": "filtr zatkany", "return to dock fail": "nie udało się wrócić do stacji", "nogo zone detected": "wykryto strefę zakazaną",
     "invisible wall detected": "wykryto wirtualną ścianę", "cannot cross carpet": "nie może wjechać na dywan", "robot on carpet": "robot na dywanie",
-    "internal error": "błąd wewnętrzny", "optical flow sensor dirt": "czujnik optyczny zabrudzony", "vertical bumper pressed": "górny zderzak wciśnięty", "dock": "stacja",
+    "internal error": "błąd wewnętrzny", "optical flow sensor dirt": "czujnik optyczny zabrudzony", "vertical bumper pressed": "górny zderzak wciśnięty", "dock": "brak zasilania",
     "water empty": "brak wody", "waste water tank full": "zbiornik brudnej wody pełny", "duct blockage": "kanał zatkany", "dirty tank latch open": "zatrzask zbiornika brudnej wody otwarty",
     "cleaning tank full or blocked": "zbiornik czyszczący pełny lub zatkany", "maintenance brush jammed": "szczotka konserwacyjna zablokowana" },
 };
@@ -740,9 +740,9 @@ const I18N_DAYS = { es: { mon: ["L", "lun"], tue: ["M", "mar"], wed: ["X", "mié
 // pieces of text that are put together from parts: [pattern, Spanish, German, French, Polish]; $1, $2 are the parts
 const I18N_PAT = [
   [/^Clean (\d+) rooms? in this order$/, "Limpiar $1 en este orden", "$1 in dieser Reihenfolge reinigen", "Nettoyer $1 dans cet ordre", "Posprzątaj $1 w tej kolejności"],
-  [/^(.+) map$/, "Mapa de $1", "Karte: $1", "Carte : $1", "Mapa: $1"],
   [/^That's not a room\. Tap (.+) on the map$/, "Eso no es una habitación. Toca $1 en el mapa", "Das ist kein Raum. Tippe auf $1 in der Karte", "Ce n'est pas une pièce. Touchez $1 sur la carte", "To nie jest pomieszczenie. Kliknij $1 na mapie"],
   [/^Tap (.+) on the map$/, "Toca $1 en el mapa", "Tippe auf $1 in der Karte", "Touchez $1 sur la carte", "Kliknij $1 na mapie"],
+  [/^(.+) map$/, "Mapa de $1", "Karte: $1", "Carte : $1", "Mapa: $1"],
   [/^Couldn't save that room: (.+)$/, "No se pudo guardar la habitación: $1", "Raum konnte nicht gespeichert werden: $1", "Impossible d'enregistrer la pièce : $1", "Nie udało się zapisać pomieszczenia: $1"],
   [/^Clean 1 room$/, "Limpiar 1 habitación", "1 Raum reinigen", "Nettoyer 1 pièce", "Posprzątaj 1 pokój"], [/^Clean (\d+) rooms$/, "Limpiar $1 habitaciones", "$1 Räume reinigen", "Nettoyer $1 pièces", "Posprzątaj pomieszczenia: $1"],
   [/^Clean 1 zone$/, "Limpiar 1 zona", "1 Zone reinigen", "Nettoyer 1 zone", "Posprzątaj 1 strefę"], [/^Clean (\d+) zones$/, "Limpiar $1 zonas", "$1 Zonen reinigen", "Nettoyer $1 zones", "Posprzątaj strefy: $1"],
@@ -768,13 +768,13 @@ function i18nText(t, l) {
   if (!l || !t) return t;
   const lead = t.match(/^\s*/)[0], tail = t.match(/\s*$/)[0], s = t.trim();
   if (!s) return t;
-  const D = I18N[l], E = I18N_ERR[l], col = { es: 1, de: 2, fr: 3 }[l];
+  const D = I18N[l], E = I18N_ERR[l], col = { es: 1, de: 2, fr: 3, pl: 4 }[l];
   const one = x => {
     if (D[x] !== undefined) return D[x];
     const lo = x.toLowerCase();
     if (E[lo] !== undefined) return x[0] === x[0].toUpperCase() && x[0] !== x[0].toLowerCase() ? E[lo][0].toUpperCase() + E[lo].slice(1) : E[lo];
     const dot = x.match(/^(.+)\.$/); if (dot && E[dot[1].toLowerCase()] !== undefined) return one(dot[1]) + ".";
-    const dk = x.match(/^Dock: (.+)\.$/); if (dk) return { es: "Base: ", de: "Station: ", fr: "Base : ", pl: "Stacja" }[l] + one(dk[1]) + ".";
+    const dk = x.match(/^Dock: (.+)\.$/); if (dk) return { es: "Base: ", de: "Station: ", fr: "Base : ", pl: "Stacja: " }[l] + one(dk[1]) + ".";
     for (const p of I18N_PAT) { const m = x.match(p[0]); if (m) return p[col].replace(/\$(\d)/g, (_, i) => m[+i] ?? ""); }
     // day lists like "Mon, Wed, Fri"
     if (/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(, (Mon|Tue|Wed|Thu|Fri|Sat|Sun))*$/.test(x)) return x.split(", ").map(d => I18N_DAYS[l][d.toLowerCase()][1]).join(", ");
@@ -1940,7 +1940,7 @@ const SchedMixin = {
     m.querySelector("#ssave").onclick = () => { keep(); this._schedSave(p); };
     if (p.id) {
       m.querySelector("#sdel").onclick = async () => {
-        if (!confirm(this._lang === "es" ? `¿Eliminar "${p.name}"?` : this._lang === "de" ? `"${p.name}" löschen?` : this._lang === "fr" ? `Supprimer « ${p.name} » ?` : `Delete "${p.name}"?`)) return;
+        if (!confirm(this._lang === "es" ? `¿Eliminar "${p.name}"?` : this._lang === "de" ? `"${p.name}" löschen?` : this._lang === "fr" ? `Supprimer « ${p.name} » ?` : this._lang === "pl" ? `Usunąć „${p.name}”?` : `Delete "${p.name}"?`)) return;
         try { await this._hass.callApi("DELETE", `config/automation/config/${p.id}`); await new Promise(r => setTimeout(r, 600)); await this._schedLoad(); this._schedClose(); }
         catch (x) { m.querySelector("#serr").textContent = `Couldn't delete it: ${x.message || x.body?.message || x}`; }
       };
